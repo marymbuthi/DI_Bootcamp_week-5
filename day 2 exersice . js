@@ -1,0 +1,124 @@
+// Exercise 1: Hello World
+// pretty straightforward, just logging to the console
+
+console.log("Hello, World!");
+
+
+// Exercise 2: Type Annotations
+// giving age and name actual types so typescript doesnt yell at us
+
+let age: number = 20;
+let firstName: string = "Mark";
+
+console.log(firstName); // Mark
+console.log(age);       // 20
+
+
+// Exercise 3: Union Types
+// id can be a number or a string depending on the situation
+
+let id: string | number = 404;
+console.log(id); // 404
+
+// switching it to a string works too
+id = "user_88";
+console.log(id); // user_88
+
+
+// Exercise 4: if...else
+// checks if a number is positive, negative, or zero
+// nothing fancy here
+
+function checkNumber(n: number): string {
+  if (n > 0) {
+    return "positive";
+  } else if (n < 0) {
+    return "negative";
+  } else {
+    return "zero";
+  }
+}
+
+console.log(checkNumber(5));   // positive
+console.log(checkNumber(-2));  // negative
+console.log(checkNumber(0));   // zero
+
+
+// Exercise 5: Tuples
+// returning a name, age, and a greeting all in one go
+
+function getDetails(name: string, age: number): [string, number, string] {
+  return [name, age, `Hello, ${name}! You are ${age} years old.`];
+}
+
+const details = getDetails("Alice", 25);
+console.log(details);
+// ['Alice', 25, 'Hello, Alice! You are 25 years old.']
+
+
+// Exercise 6: Object Type Annotations
+// defining what a Person looks like before creating one
+
+type Person = {
+  name: string;
+  age: number;
+};
+
+function createPerson(name: string, age: number): Person {
+  return { name, age };
+}
+
+const person = createPerson("Sandra", 28);
+console.log(person); // { name: 'Sandra', age: 28 }
+
+
+// Exercise 7: Type Assertions
+// grabbing an input from the DOM and telling typescript what type it is
+// without the assertion typescript would have no idea it's an input element
+
+const usernameInput = document.getElementById("username") as HTMLInputElement;
+usernameInput.value = "mark_dev";
+
+console.log(usernameInput.value); // mark_dev
+
+
+// Exercise 8: switch statement
+// maps a user role to what they're allowed to do
+
+function getAction(role: string): string {
+  switch (role) {
+    case "admin":
+      return "Manage users and settings";
+    case "editor":
+      return "Edit content";
+    case "viewer":
+      return "View content";
+    case "guest":
+      return "Limited access";
+    default:
+      return "Invalid role";
+  }
+}
+
+console.log(getAction("admin"));   // Manage users and settings
+console.log(getAction("editor"));  // Edit content
+console.log(getAction("viewer"));  // View content
+console.log(getAction("guest"));   // Limited access
+console.log(getAction("unknown")); // Invalid role
+
+
+// Exercise 9: Function Overloading
+// greet works with or without a name
+// if no name is passed it just returns a generic greeting
+
+function greet(name: string): string;
+function greet(): string;
+function greet(name?: string): string {
+  if (name) {
+    return `Hey ${name}, good to see you!`;
+  }
+  return "Hey, welcome!";
+}
+
+console.log(greet("Alice")); // Hey Alice, good to see you!
+console.log(greet());        // Hey, welcome!

@@ -1,0 +1,67 @@
+interface Book {
+    title: string;
+    author: string;
+    isbn: string;
+    publishedYear: number;
+    genre?: string;
+}
+
+class Library {
+    private books: Book[];
+
+    constructor() {
+        this.books = [];
+    }
+
+    public addBook(book: Book): void {
+        this.books.push(book);
+    }
+
+    public getBookDetails(isbn: string): string {
+        const book = this.books.find((item) => item.isbn === isbn);
+        if (!book) {
+            return `Book with ISBN ${isbn} not found.`;
+        }
+
+        return `Title: ${book.title}, Author: ${book.author}, ISBN: ${book.isbn}, Published: ${book.publishedYear}${book.genre ? `, Genre: ${book.genre}` : ""}`;
+    }
+
+    protected getBookTitles(): string[] {
+        return this.books.map((book) => book.title);
+    }
+}
+
+class DigitalLibrary extends Library {
+    public readonly website: string;
+
+    constructor(website: string) {
+        super();
+        this.website = website;
+    }
+
+    public listBooks(): string[] {
+        return this.getBookTitles();
+    }
+}
+
+const myDigitalLibrary = new DigitalLibrary("https://mydigitallibrary.example.com");
+
+myDigitalLibrary.addBook({
+    title: "1984",
+    author: "George Orwell",
+    isbn: "9780451524935",
+    publishedYear: 1949,
+    genre: "Dystopian"
+});
+
+myDigitalLibrary.addBook({
+    title: "The Hobbit",
+    author: "J.R.R. Tolkien",
+    isbn: "9780345339683",
+    publishedYear: 1937
+});
+
+console.log(myDigitalLibrary.getBookDetails("9780451524935"));
+console.log(myDigitalLibrary.getBookDetails("9780345339683"));
+console.log("Library website:", myDigitalLibrary.website);
+console.log("All book titles:", myDigitalLibrary.listBooks());

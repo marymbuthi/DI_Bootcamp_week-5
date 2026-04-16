@@ -1,0 +1,38 @@
+// Daily Challenge: Union Type Validator
+// the goal here is to check if a value matches one of the allowed types
+// using typeof and a simple loop
+
+function validateUnionType(value: any, allowedTypes: string[]): boolean {
+  // loop through each allowed type and check if the value matches
+  for (let type of allowedTypes) {
+    if (typeof value === type) {
+      return true; // found a match, no need to keep going
+    }
+  }
+  return false; // nothing matched
+}
+
+// testing it out with different values
+
+let userAge: number = 25;
+let username: string = "mark_dev";
+let isLoggedIn: boolean = true;
+
+// userAge should pass as a number
+console.log(validateUnionType(userAge, ["string", "number"]));
+// true
+
+// username should pass as a string
+console.log(validateUnionType(username, ["string", "number"]));
+// true
+
+// isLoggedIn is a boolean, so it shouldnt pass for string | number
+console.log(validateUnionType(isLoggedIn, ["string", "number"]));
+// false
+
+// but it should pass if we include boolean in the allowed types
+console.log(validateUnionType(isLoggedIn, ["string", "number", "boolean"]));
+
+// just a random extra test with null
+console.log(validateUnionType(null, ["string", "number"]));
+// false - typeof null is "object" so it wont match
